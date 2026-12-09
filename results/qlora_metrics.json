@@ -1,0 +1,12 @@
+{
+    "method": "QLoRA",
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "quantization": "4-bit NF4",
+    "training_samples": 720,
+    "validation_samples": 80,
+    "epochs": 2,
+    "training_time_minutes": 5.15,
+    "peak_gpu_memory_gb": 8.09,
+    "training_loss": 0.712055,
+    "validation_loss": 0.713394
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "id": 14,
+    "instruction": "Write an SQL query to find the second highest salary of an employee.",
+    "expected_output": "SELECT MAX(Salary) \nFROM Employee \nWHERE Salary NOT IN (SELECT MAX(Salary) FROM Employee);",
+    "model": "base",
+    "generated_output": "To find the second highest salary of an employee in an SQL database, you can use the following SQL query:\n\n```sql\nSELECT MAX(salary) AS SecondHighestSalary\nFROM employees\nWHERE salary < (SELECT MAX(salary) FROM employees);\n```\n\n### Explanation:\n- **MAX(salary)**: This selects the maximum value from the `salary` column.\n- **FROM employees**: Specifies that we want to retrieve data from the `employees` table.\n- **WHERE salary < (SELECT MAX(salary) FROM employees)**: Filters out any rows where the `salary` is less than the maximum salary found in the previous query.\n\nThis query will return the second highest salary among all employees who have salaries greater than or equal to their respective maximum salaries. If there are multiple employees with the same highest salary, only one such row will be returned."
+  },
+  {
+    "id": 3,
+    "instruction": "Write a MySQL query to display the name, job and salary of all employees.",
+    "expected_output": "SELECT name, job, salary \nFROM employees;",
+    "model": "base",
+    "generated_output": "Certainly! Below is an example of a MySQL query that retrieves the names, jobs, and salaries of all employees:\n\n```sql\nSELECT \n    employee_name,\n    job_title,\n    salary\nFROM \n    employees;\n```\n\n### Explanation:\n- **`employee_name`**: This column contains the full name of each employee.\n- **`job_title`**: This column contains the title of each job held by the employee.\n- **`salary`**: This column contains the salary of each employee.\n\nThis query will return a list of all employees along with their respective names, job titles, and salaries. If you have specific requirements or additional columns you want to include in the result set, please let me know so I can provide more detailed guidance."
+  },
+  {
+    "id": 35,
+    "instruction": "Using Java, create a class that implements sorting of an array of integers.",
+    "expected_output": "public class Sorting { \n\tpublic void sort(int[] array) { \n\t\tfor (int i = 0; i < array.length - 1; i++) { \n\t\t\tint index = i; \n\t\t\tfor (int j = i + 1; j < array.length; j++) { \n\t\t\t\tif (array[j] < array[index]) { \n\t\t\t\t\tindex = j; // index of lower number \n\t\t\t\t} \n\t\t\t} \n\t\t\tint smallerNumber = array[index]; \n\t\t\tarray[index] = array[i]; \n\t\t\tarray[i] = smallerNumber; \n\t\t}\n\t} \n}",
+    "model": "base",
+    "generated_output": "Certainly! Below is a simple implementation of a `Sorter` class in Java that sorts an array of integers using the Bubble Sort algorithm.\n\n```java\npublic class Sorter {\n    private int[] arr;\n\n    // Constructor to initialize the array with random values\n    public Sorter(int size) {\n        this.arr = new int[size];\n        for (int i = 0; i < size; i++) {\n            arr[i] = (int)(Math.random() * 100); // Generate random numbers between 0 and 99\n        }\n    }\n\n    // Method to sort the array using Bubble Sort\n    public void bubbleSort() {\n        boolean swapped;\n        do {\n            swapped = false;\n            for (int i = 0; i < arr.length - 1; i++) {\n                if (arr[i] > arr[i + 1]) {\n                    int temp = arr[i];\n                    arr[i] = arr[i + 1];\n                    arr[i + 1] = temp;\n                    swapped = true;\n                }\n            }\n        } while (swapped);\n    }\n\n    // Main method to demonstrate sorting functionality\n    public static void main(String[] args) {\n        Sorter sorter = new Sorter("
+  },
+  {
+    "id": 31,
+    "instruction": "Using CSS, write a class selector to change the color of text to blue.",
+    "expected_output": ".blue-text {\n  color: blue;\n}",
+    "model": "base",
+    "generated_output": "To create a CSS class that changes the color of text to blue using CSS, you can use the following syntax:\n\n```css\n.blue-text {\n  color: blue;\n}\n```\n\nIn this example, `blue-text` is the name of the CSS class that will be applied to any element with the `.blue-text` selector.\n\nHere's an explanation of what each part of the code does:\n- `color`: This property sets the background color of the element.\n- `blue`: This value specifies the color to be used for the background color.\n- `text`: This property applies the specified style to all text within the element.\n\nBy applying this class to an HTML element, it will inherit the blue color from the parent element (in this case, the `.blue-text` class), making the text inside the element appear blue when viewed in a browser."
+  },
+  {
+    "id": 28,
+    "instruction": "Create a C# class that stores student information such as name, age, and classes.",
+    "expected_output": "public class Student \n{ \n    public string name; \n    public int age; \n    public string[] classes; \n\n    public Student(string name, int age, string[] classes) \n    { \n        this.name = name; \n        this.age = age; \n        this.classes = classes; \n    } \n}",
+    "model": "base",
+    "generated_output": "Certainly! Below is an example of how you can create a `Student` class in C# to store student information like name, age, and classes.\n\n```csharp\nusing System;\n\npublic class Student\n{\n    public string Name { get; set; }\n    public int Age { get; set; }\n    public List<string> Classes { get; set; }\n\n    // Constructor to initialize the object with default values if not provided\n    public Student()\n    {\n        this.Name = \"Unknown\";\n        this.Age = 0;\n        this.Classes = new List<string>();\n    }\n\n    // Method to add a class to the list\n    public void AddClass(string className)\n    {\n        this.Classes.Add(className);\n    }\n\n    // Method to remove a class from the list\n    public void RemoveClass(string className)\n    {\n        this.Classes.Remove(className);\n    }\n\n    // Method to display all the students' details\n    public void DisplayDetails()\n    {\n        Console.WriteLine(\"Name: \" + this.Name);\n        Console.WriteLine(\"Age: \" + this.Age);\n        foreach (var className in this.Classes)\n        {\n            Console.WriteLine(\"Classes: \" + className);\n        }\n    }\n}\n\nclass Program\n{\n    static void Main(string[] args)"
+  },
+  {
+    "id": 17,
+    "instruction": "Write a Python function to calculate the factorial of a number (a non-negative integer).",
+    "expected_output": "def factorial(num):\n    \"\"\"\n    Calculates factorial of a given number.\n    \"\"\"\n    # Base case\n    if num == 0:\n        return 1\n    # Recursion\n    else:\n        return num * factorial(num-1)",
+    "model": "base",
+    "generated_output": "Certainly! Here's a simple Python function that calculates the factorial of a given non-negative integer:\n\n```python\ndef factorial(n):\n    \"\"\"\n    Calculate the factorial of a non-negative integer n.\n\n    Parameters:\n    n (int): A non-negative integer whose factorial is to be calculated.\n\n    Returns:\n    int: The factorial of n.\n    \"\"\"\n    if n == 0:\n        return 1\n    else:\n        result = 1\n        for i in range(1, n + 1):\n            result *= i\n        return result\n\n# Example usage:\nprint(factorial(5))  # Output: 120\n```\n\n### Explanation:\n- **Function Definition**: `factorial` takes an integer `n` as input.\n- **Base Case**: If `n` is 0, it returns 1 because the factorial of 0 is defined as 1.\n- **Recursive Case**: For any other positive integer `n`, it multiplies `n` by the factorial of `n - 1`.\n- **Return Statement**: After calculating the factorial up to `n`, it returns the final value stored in `result`.\n\nThis function works correctly for all non-negative integers, including zero."
+  },
+  {
+    "id": 13,
+    "instruction": "Create a for loop to print every other letter in a given string.",
+    "expected_output": "for i in range (0, len(string), 2):\n    print(string[i], end = '')",
+    "model": "base",
+    "generated_output": "Certainly! Below is an example of how you can create a `for` loop that prints every other letter from the given string:\n\n```python\n# Given string\nstring = \"Logic speaks to reason, not to the imagination\"\n\n# Initialize a variable to hold the current index\ncurrent_index = 0\n\n# Use a for loop to iterate over the string\nfor char in string:\n    # Check if the current index is even (every other character)\n    if current_index % 2 == 0:\n        print(char)  # Print the character\n    else:\n        # Move to the next character after every second one\n        current_index += 1\n```\n\n### Explanation:\n- The `for` loop iterates through each character in the string.\n- Inside the loop, we check if the current index (`current_index`) is even using the modulus operator `%`. If it's even, we print the character; otherwise, we move to the next character by incrementing `current_index`.\n  \nThis will output the following characters:\n```\nL\nr\ns\nt\ne\na\nn\nd\ni\nm\ny\ns\np\no\nn\nr\ne\na\nl\ng\ne\nt"
+  },
+  {
+    "id": 69,
+    "instruction": "How would you write a for loop to iterate over an array of integers in Bash?",
+    "expected_output": "for i in $(seq 0 $((${#array[@]} - 1))); do \n  echo \"${array[$i]}\"\ndone",
+    "model": "base",
+    "generated_output": "Certainly! Below is an example of how you can use a `for` loop to iterate over an array of integers in Bash:\n\n```bash\n#!/bin/bash\n\n# Define the array of integers\nnumbers=(10 20 30 40 50)\n\n# Iterate over each element in the array using a for loop\nfor num in \"${numbers[@]}\"; do\n    echo \"The current number is: $num\"\ndone\n```\n\n### Explanation:\n- **Array Definition**: The variable `numbers` contains an array of integers.\n- **Loop Structure**: The `for` loop iterates over each element in the array `numbers`.\n- **Variable Declaration**: `${numbers[@]}` creates a reference to the array, allowing us to access elements by index.\n- **Loop Body**: Inside the loop, we print out each element using `echo`.\n\nWhen you run this script, it will output something like:\n\n```\nThe current number is: 10\nThe current number is: 20\nThe current number is: 30\nThe current number is: 40\nThe current number is: 50\n```\n\nThis demonstrates how to use a `for` loop to iterate over an array of integers"
+  },
+  {
+    "id": 11,
+    "instruction": "Explain the following PHP code.",
+    "expected_output": "The above PHP code first initializes two string variables, $string1 and $string2, with the strings \"Hello\" and \"World\" respectively. Then, it uses the string concatenation operator (.) to combine the two strings together, separated by a space, and prints the result using the echo function. The result of the above code will be \"Hello World\".",
+    "model": "base",
+    "generated_output": "The given PHP code is an example of concatenation, which is a fundamental concept in PHP programming. Concatenating strings means joining two or more strings together to form a new string. In this case, we have two strings: `$string1` and `$string2`.\n\nHere's how the code works:\n\n1. The first line `echo $string1 . \" \" . $string2;` uses the `.` operator to concatenate the values of `$string1` and `$string2`. This creates a new string that contains all the characters from both original strings.\n2. The resulting concatenated string is then echoed back to the screen using the `echo` statement.\n\nIn summary, the code concatenates the two input strings (`\"Hello\"` and `\"World\"`) into a single string (\"Hello World\"), and prints it out as output. This demonstrates one of the most basic operations in PHP - string concatenation."
+  },
+  {
+    "id": 54,
+    "instruction": "What are the similarities between dictionaries and Lists in Python?",
+    "expected_output": "Both dictionaries and lists are container data structures in Python which allow for the storage and retrieval of data. They are both mutable, meaning the contents can be updated, changed and manipulated. They also both contain an ordered sequence of elements, allowing for indexing into each one. However, dictionaries use a key:value pair, whereas lists contain only values.",
+    "model": "base",
+    "generated_output": "Dictionaries and lists are both data structures used to store collections of items, but they have some key differences that make them useful for different types of applications.\n\n1. Dictionaries:\n   - A dictionary is an unordered collection of key-value pairs.\n   - Each key must be unique within the dictionary.\n   - The order of insertion into the dictionary does not matter.\n   - Dictionaries allow duplicate keys, but only one value can be associated with each key.\n   - Dictionaries do not support indexing or slicing like lists do.\n\n2. Lists:\n   - A list is an ordered collection of items.\n   - Items in a list can be accessed by their index (0-based).\n   - Lists do not allow duplicates, so you cannot insert or remove elements at specific indices.\n   - Lists support indexing and slicing similar to other programming languages.\n   - Lists do not support any built-in operations like sorting or filtering.\n\nKey similarities:\n\n- Both are used to store collections of items.\n- They both provide easy access to individual items using indexes.\n- Both support basic operations like adding, removing, and accessing items.\n- Both can be iterated over using loops.\n\nKey differences:\n\n- Dictionaries are more flexible and allow multiple values per key.\n- Lists are simpler and require fewer"
+  },
+  {
+    "id": 4,
+    "instruction": "Enter the variables from the equation below into Python code.",
+    "expected_output": "x = 2\ny = 5\nz = -7",
+    "model": "base",
+    "generated_output": "Certainly! Below is an example of how you can input the variables `x`, `y`, and `z` from the equation `2x + 5y - 7z = 9` into Python:\n\n```python\n# Define the variables\nx, y, z = symbols('x y z')\n\n# Equation to solve\nequation = Eq(2*x + 5*y - 7*z, 9)\n\n# Solve the equation for x\nsolution_x = solve(equation, x)[0]\n\n# Print the solution\nprint(solution_x)\n```\n\n### Explanation:\n- **symbols('x y z')**: This line defines three symbolic variables: `x`, `y`, and `z`.\n- **Eq(2*x + 5*y - 7*z, 9)**: This line defines the equation that we want to solve.\n- **solve(equation, x)**: This line solves the equation for `x`. The result will be stored in `solution_x`.\n\nWhen you run this code, it will output the value of `x` which represents one of the solutions to the given equation. For instance, if the equation was `3x + 4y - 6z = 18`, the"
+  },
+  {
+    "id": 78,
+    "instruction": "Delete the element from the given array at index 4.",
+    "expected_output": "arr = [1, 2, 3, 4, 5, 6]\n\n# delete the element at index 4 \ndel arr[4]\n\n# print the array\nprint(arr)",
+    "model": "base",
+    "generated_output": "Certainly! Here's how you can delete the element at index 4 from the given array:\n\n```python\n# Given array\narr = [1, 2, 3, 4, 5, 6]\n\n# Deleting the element at index 4\ndel arr[4]\n\n# Printing the updated array\nprint(arr)\n```\n\nOutput:\n```\n[1, 2, 3, 5, 6]\n```\n\nExplanation:\n- The `del` statement is used to remove an item from an array.\n- In this case, we're deleting the element at index 4 (which is the fourth element in the original list).\n- After deletion, the array will look like `[1, 2, 3, 5, 6]`."
+  },
+  {
+    "id": 71,
+    "instruction": "Find the length of a given string using JavaScript.",
+    "expected_output": "let str = \"I'm a GPT model\";\nlet length = str.length;\nconsole.log(length); // 16",
+    "model": "base",
+    "generated_output": "To find the length of a given string in JavaScript, you can use the `length` property of the string object. Here's how you can do it:\n\n```javascript\nlet str = \"I'm a GPT model\";\nconsole.log(str.length); // Output: 13\n```\n\nIn this example, `str.length` returns the number of characters in the string, which is 13. The `console.log()` statement outputs this value to the console."
+  },
+  {
+    "id": 27,
+    "instruction": "Create a SQL query for finding the number of orders made each day in a given month.",
+    "expected_output": "SELECT COUNT(order_id) AS orders, DAY(date) AS `day`\nFROM orders_table \nWHERE MONTH(date) = '05' \n        AND YEAR(date) = '2021'\nGROUP BY DAY(date);",
+    "model": "base",
+    "generated_output": "To find the number of orders made each day in a specific month, you can use the following SQL query:\n\n```sql\nSELECT \n    DATE_FORMAT(order_date, '%Y-%m') AS order_month,\n    COUNT(*) AS num_orders\nFROM \n    orders_table\nWHERE \n    MONTH(order_date) = 5\nGROUP BY \n    order_month;\n```\n\n### Explanation:\n- **DATE_FORMAT(order_date, '%Y-%m')**: This function extracts the year and month from the `order_date` column.\n- **COUNT(*)**: Counts the number of rows where the condition is met (i.e., the month is equal to 5).\n- **GROUP BY order_month**: Groups the results by the extracted month (`order_month`) to get the count per month.\n- **FROM orders_table**: Specifies that we're querying the `orders_table`.\n\nThis query will return the number of orders made each day in May for the year 2021."
+  },
+  {
+    "id": 29,
+    "instruction": "Create a CSS code that demonstrates a nice hover effect for a button.",
+    "expected_output": ".button {\n  background: #3498db;\n  color: #fff;\n  font-size: 1.2em;\n  padding: 10px;\n  transition: 0.2s;\n}\n\n .button:hover {\n  background: #4578ba;\n  box-shadow: 0px 0px 5px #ccc;\n  transform: scale(1.1);\n}",
+    "model": "base",
+    "generated_output": "Certainly! Below is an example of how you can create a simple CSS hover effect for a button using the `:hover` pseudo-class:\n\n```css\n/* Basic styles for the button */\nbutton {\n    background-color: #4CAF50; /* Green color */\n    border: none;\n    color: white;\n    padding: 15px 32px;\n    text-align: center;\n    text-decoration: none;\n    display: inline-block;\n    font-size: 16px;\n    margin: 4px 2px;\n    cursor: pointer;\n}\n\n/* Hover effect on the button */\nbutton:hover {\n    background-color: #45a049; /* Darker green on hover */\n}\n```\n\n### Explanation:\n- **Basic Styles**: The basic styles include setting the background color, border, color, padding, text alignment, text decoration, display, font size, margin, and cursor.\n  \n- **Hover Effect**: The `:hover` pseudo-class changes the background color to dark green when the mouse hovers over the button.\n\n### HTML Example:\nHere's a simple HTML structure with a button:\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">"
+  },
+  {
+    "id": 64,
+    "instruction": "What data type does the following variable belong to: 500?",
+    "expected_output": "integer",
+    "model": "base",
+    "generated_output": "The variable `500` belongs to the integer data type in most programming languages, including Python.\n\nIn Python, integers are represented using the `int()` function or by directly assigning an integer value to a variable. For example:\n\n```python\n# Using int() function\nx = int(500)\nprint(x)  # Output: 500\n\n# Direct assignment\nx = 500\nprint(x)  # Output: 500\n```\n\nBoth methods will result in the same integer value of `500`. The choice between these two approaches depends on personal preference or specific requirements of your program."
+  },
+  {
+    "id": 68,
+    "instruction": "How would you update the following code to iterate over a list of strings?",
+    "expected_output": "The following code can be updated to iterate over a list of strings by replacing `list_of_ints` with the list of strings and replacing `print(n)` with `print(str(n))` to properly format each element of the list.\n\nlist_of_strings = [\"one\", \"two\", \"three\", \"four\"]\n\nfor n in list_of_strings:\n    print(str(n))",
+    "model": "base",
+    "generated_output": "To iterate over a list of integers using Python's built-in `enumerate` function, you can use the following code:\n\n```python\nlist_of_ints = [1, 2, 3, 4]\nfor index, value in enumerate(list_of_ints):\n    print(value)\n```\n\nThis will output:\n\n```\n1\n2\n3\n4\n```\n\nThe `enumerate` function returns both the index (`index`) and the value (`value`) of each element in the list. The loop then iterates over these pairs, printing each value on a new line."
+  },
+  {
+    "id": 77,
+    "instruction": "What data structure is adopted to reflect the hierarchical structure of XML documents?",
+    "expected_output": "A tree data structure is typically adopted to represent the hierarchical structure of XML documents. In this structure, each node represents an element of the document and can have any number of children or parents depending on the structure.",
+    "model": "base",
+    "generated_output": "The most commonly used data structure for reflecting the hierarchical structure of XML documents is called an XML tree or XML schema.\n\nAn XML tree represents the hierarchical structure of an XML document as a tree-like structure, where each node in the tree represents a level of nesting within the document. The root node (or top-level element) contains all the elements that make up the entire document.\n\nHere's how you can represent an XML tree using Python:\n\n```python\nclass Node:\n    def __init__(self, name):\n        self.name = name\n        self.children = []\n\ndef build_tree(xml_string):\n    # Split the input string into nodes based on the opening tag\n    nodes = xml_string.split('<')\n    \n    # Create a new root node with the first node in the list\n    root_node = Node(nodes[0])\n    \n    # Iterate through the remaining nodes and create child nodes\n    for node in nodes[1:]:\n        new_node = Node(node)\n        root_node.children.append(new_node)\n        \n        # Recursively build the tree for each child node\n        if isinstance(node, dict):\n            new_node.children = [build_tree(child) for child in node.values()]\n        elif isinstance(node, list):\n            new_node.children = [build_tree(child) for"
+  },
+  {
+    "id": 12,
+    "instruction": "Write a sql query to find the number of entries that have a null value in the 'age' column",
+    "expected_output": "SELECT COUNT(*) FROM tableName\n    WHERE age IS NULL;",
+    "model": "base",
+    "generated_output": "Certainly! To find the number of rows with `NULL` values in the `age` column, you can use the following SQL query:\n\n```sql\nSELECT COUNT(*) AS num_entries_with_null_age\nFROM your_table_name;\n```\n\nReplace `your_table_name` with the actual name of your table.\n\n### Explanation:\n- **COUNT(*)**: This function counts the number of rows in the result set.\n- **AS num_entries_with_null_age**: This alias helps in naming the output column more clearly.\n\nThis query will return the count of all rows where the `age` column has any NULL values. If there are no NULL values, it will return 0."
+  },
+  {
+    "id": 45,
+    "instruction": "How can you make a dictionary key iterable in Python?",
+    "expected_output": "A dictionary in Python can be made iterable using a for loop. To iterate over the keys of a dictionary, we can use the ``dict.keys()`` method which returns an iterable object of the keys in the dictionary. This iterable can then be used to iterate over the keys of the dictionary.",
+    "model": "base",
+    "generated_output": "In Python, dictionaries do not have built-in support for iterating over their keys directly. However, you can achieve this by using the `items()` method of the dictionary to return both the key-value pairs as a list of tuples.\n\nHere's how you can create an iterable from a dictionary:\n\n```python\n# Example dictionary\nmy_dict = {'a': 1, 'b': 2, 'c': 3}\n\n# Create an iterable from the dictionary\niterable_from_dict = iter(my_dict.items())\n\n# Print each item in the iterable\nfor item in iterable_from_dict:\n    print(item)\n```\n\n### Explanation:\n- The `items()` method returns a view object that displays the items (key-value pairs) of the dictionary.\n- When we use `iter()`, it creates an iterator that yields the items one at a time.\n- We then pass this iterator to `iter()` again, which allows us to iterate over the items.\n\nThis approach works because `iter()` is designed to handle sequences like lists or strings, but it doesn't provide direct iteration over dictionaries. Instead, it provides a way to get the items one at a time, which is what `iter()` does when called with no arguments.\n\nIf you want to ensure that all items"
+  },
+  {
+    "id": 14,
+    "instruction": "Write an SQL query to find the second highest salary of an employee.",
+    "expected_output": "SELECT MAX(Salary) \nFROM Employee \nWHERE Salary NOT IN (SELECT MAX(Salary) FROM Employee);",
+    "model": "lora",
+    "generated_output": "SELECT MAX(salary) AS SecondHighestSalary \nFROM Employees \nWHERE salary NOT IN (SELECT MIN(salary) FROM Employees);"
+  },
+  {
+    "id": 3,
+    "instruction": "Write a MySQL query to display the name, job and salary of all employees.",
+    "expected_output": "SELECT name, job, salary \nFROM employees;",
+    "model": "lora",
+    "generated_output": "SELECT name, job, salary FROM employee;"
+  },
+  {
+    "id": 35,
+    "instruction": "Using Java, create a class that implements sorting of an array of integers.",
+    "expected_output": "public class Sorting { \n\tpublic void sort(int[] array) { \n\t\tfor (int i = 0; i < array.length - 1; i++) { \n\t\t\tint index = i; \n\t\t\tfor (int j = i + 1; j < array.length; j++) { \n\t\t\t\tif (array[j] < array[index]) { \n\t\t\t\t\tindex = j; // index of lower number \n\t\t\t\t} \n\t\t\t} \n\t\t\tint smallerNumber = array[index]; \n\t\t\tarray[index] = array[i]; \n\t\t\tarray[i] = smallerNumber; \n\t\t}\n\t} \n}",
+    "model": "lora",
+    "generated_output": "public class ArraySorter {\n    public static void main(String[] args) {\n        int arr[] = {5, 2, 8, 1, 9};\n        \n        // Sort the array using Arrays.sort()\n        Arrays.sort(arr);\n        \n        // Print the sorted array\n        for (int i : arr)\n            System.out.print(i + \" \");\n    }\n}"
+  },
+  {
+    "id": 31,
+    "instruction": "Using CSS, write a class selector to change the color of text to blue.",
+    "expected_output": ".blue-text {\n  color: blue;\n}",
+    "model": "lora",
+    "generated_output": ".blue-text {\n  color: blue;\n}"
+  },
+  {
+    "id": 28,
+    "instruction": "Create a C# class that stores student information such as name, age, and classes.",
+    "expected_output": "public class Student \n{ \n    public string name; \n    public int age; \n    public string[] classes; \n\n    public Student(string name, int age, string[] classes) \n    { \n        this.name = name; \n        this.age = age; \n        this.classes = classes; \n    } \n}",
+    "model": "lora",
+    "generated_output": "public class Student {\n    public string Name { get; set; }\n    public int Age { get; set; }\n    public List<string> Classes { get; set; } \n}"
+  },
+  {
+    "id": 17,
+    "instruction": "Write a Python function to calculate the factorial of a number (a non-negative integer).",
+    "expected_output": "def factorial(num):\n    \"\"\"\n    Calculates factorial of a given number.\n    \"\"\"\n    # Base case\n    if num == 0:\n        return 1\n    # Recursion\n    else:\n        return num * factorial(num-1)",
+    "model": "lora",
+    "generated_output": "def factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)"
+  },
+  {
+    "id": 13,
+    "instruction": "Create a for loop to print every other letter in a given string.",
+    "expected_output": "for i in range (0, len(string), 2):\n    print(string[i], end = '')",
+    "model": "lora",
+    "generated_output": "for i in range(len(string)):\n    if (i+1)%2 == 0:\n        print(string[i])"
+  },
+  {
+    "id": 69,
+    "instruction": "How would you write a for loop to iterate over an array of integers in Bash?",
+    "expected_output": "for i in $(seq 0 $((${#array[@]} - 1))); do \n  echo \"${array[$i]}\"\ndone",
+    "model": "lora",
+    "generated_output": "for i in $(echo 1..5); do \n    echo $i \ndone"
+  },
+  {
+    "id": 11,
+    "instruction": "Explain the following PHP code.",
+    "expected_output": "The above PHP code first initializes two string variables, $string1 and $string2, with the strings \"Hello\" and \"World\" respectively. Then, it uses the string concatenation operator (.) to combine the two strings together, separated by a space, and prints the result using the echo function. The result of the above code will be \"Hello World\".",
+    "model": "lora",
+    "generated_output": "The given PHP code concatenates two strings, 'Hello' and 'World', using the '+' operator to join them together. The output of this code will be 'Hello World'."
+  },
+  {
+    "id": 54,
+    "instruction": "What are the similarities between dictionaries and Lists in Python?",
+    "expected_output": "Both dictionaries and lists are container data structures in Python which allow for the storage and retrieval of data. They are both mutable, meaning the contents can be updated, changed and manipulated. They also both contain an ordered sequence of elements, allowing for indexing into each one. However, dictionaries use a key:value pair, whereas lists contain only values.",
+    "model": "lora",
+    "generated_output": "Dictionaries and lists both store data in key-value pairs, but they differ in their structure and usage.\n\nLists are ordered collections of elements that can be accessed by index or position. They contain duplicate values, so you cannot have two elements with the same value. Lists are mutable (you can change their contents), whereas dictionaries are immutable (you cannot add or remove elements).\n\nLists are used to store sequences of items, such as numbers, strings, or other lists. Dictionaries are used to store mappings of keys to values, where each key is unique."
+  },
+  {
+    "id": 4,
+    "instruction": "Enter the variables from the equation below into Python code.",
+    "expected_output": "x = 2\ny = 5\nz = -7",
+    "model": "lora",
+    "generated_output": "# Define the variables \nx, y, z =  # Enter the values of x, y, z\n\n# Create the equation\nequation = 2*x + 5*y - 7*z == 9\n\n# Print the equation\nprint(equation)"
+  },
+  {
+    "id": 78,
+    "instruction": "Delete the element from the given array at index 4.",
+    "expected_output": "arr = [1, 2, 3, 4, 5, 6]\n\n# delete the element at index 4 \ndel arr[4]\n\n# print the array\nprint(arr)",
+    "model": "lora",
+    "generated_output": "arr.pop(4)"
+  },
+  {
+    "id": 71,
+    "instruction": "Find the length of a given string using JavaScript.",
+    "expected_output": "let str = \"I'm a GPT model\";\nlet length = str.length;\nconsole.log(length); // 16",
+    "model": "lora",
+    "generated_output": "function getLength(str) {\n    return str.length;\n}"
+  },
+  {
+    "id": 27,
+    "instruction": "Create a SQL query for finding the number of orders made each day in a given month.",
+    "expected_output": "SELECT COUNT(order_id) AS orders, DAY(date) AS `day`\nFROM orders_table \nWHERE MONTH(date) = '05' \n        AND YEAR(date) = '2021'\nGROUP BY DAY(date);",
+    "model": "lora",
+    "generated_output": "SELECT \n    strftime('%m', order_date) AS month, \n    COUNT(*) AS num_orders\nFROM \n    orders\nWHERE \n    order_date BETWEEN STRFTIME('%Y-%m', '05-2021') AND STRFTIME('%Y-%m', '06-2021')\nGROUP BY \n    strftime('%m', order_date);"
+  },
+  {
+    "id": 29,
+    "instruction": "Create a CSS code that demonstrates a nice hover effect for a button.",
+    "expected_output": ".button {\n  background: #3498db;\n  color: #fff;\n  font-size: 1.2em;\n  padding: 10px;\n  transition: 0.2s;\n}\n\n .button:hover {\n  background: #4578ba;\n  box-shadow: 0px 0px 5px #ccc;\n  transform: scale(1.1);\n}",
+    "model": "lora",
+    "generated_output": "button:hover {\n  background-color: #007bff;\n}"
+  },
+  {
+    "id": 64,
+    "instruction": "What data type does the following variable belong to: 500?",
+    "expected_output": "integer",
+    "model": "lora",
+    "generated_output": "The variable belongs to an integer data type."
+  },
+  {
+    "id": 68,
+    "instruction": "How would you update the following code to iterate over a list of strings?",
+    "expected_output": "The following code can be updated to iterate over a list of strings by replacing `list_of_ints` with the list of strings and replacing `print(n)` with `print(str(n))` to properly format each element of the list.\n\nlist_of_strings = [\"one\", \"two\", \"three\", \"four\"]\n\nfor n in list_of_strings:\n    print(str(n))",
+    "model": "lora",
+    "generated_output": "for n in list_of_ints:\n    print(n+1)"
+  },
+  {
+    "id": 77,
+    "instruction": "What data structure is adopted to reflect the hierarchical structure of XML documents?",
+    "expected_output": "A tree data structure is typically adopted to represent the hierarchical structure of XML documents. In this structure, each node represents an element of the document and can have any number of children or parents depending on the structure.",
+    "model": "lora",
+    "generated_output": "The data structure adopted to reflect the hierarchical structure of XML documents is called an XML tree or an XML document tree. It consists of nodes, which represent elements in the XML document, and edges that connect these nodes together. Each node contains information about its parent and children, as well as attributes that describe the element's content."
+  },
+  {
+    "id": 12,
+    "instruction": "Write a sql query to find the number of entries that have a null value in the 'age' column",
+    "expected_output": "SELECT COUNT(*) FROM tableName\n    WHERE age IS NULL;",
+    "model": "lora",
+    "generated_output": "SELECT COUNT(*) \nFROM table_name \nWHERE age IS NULL;"
+  },
+  {
+    "id": 45,
+    "instruction": "How can you make a dictionary key iterable in Python?",
+    "expected_output": "A dictionary in Python can be made iterable using a for loop. To iterate over the keys of a dictionary, we can use the ``dict.keys()`` method which returns an iterable object of the keys in the dictionary. This iterable can then be used to iterate over the keys of the dictionary.",
+    "model": "lora",
+    "generated_output": "To make a dictionary key iterable in Python, we can use the built-in `iteritems()` method of the dictionary object. This method returns an iterator that yields tuples containing the key and value of each item in the dictionary. We can then iterate over this iterator to access the keys and values as needed."
+  },
+  {
+    "id": 14,
+    "instruction": "Write an SQL query to find the second highest salary of an employee.",
+    "expected_output": "SELECT MAX(Salary) \nFROM Employee \nWHERE Salary NOT IN (SELECT MAX(Salary) FROM Employee);",
+    "model": "qlora",
+    "generated_output": "SELECT MAX(salary) \nFROM employees \nWHERE salary NOT IN (SELECT MAX(salary) FROM employees);"
+  },
+  {
+    "id": 3,
+    "instruction": "Write a MySQL query to display the name, job and salary of all employees.",
+    "expected_output": "SELECT name, job, salary \nFROM employees;",
+    "model": "qlora",
+    "generated_output": "SELECT name, job, salary FROM employee;"
+  },
+  {
+    "id": 35,
+    "instruction": "Using Java, create a class that implements sorting of an array of integers.",
+    "expected_output": "public class Sorting { \n\tpublic void sort(int[] array) { \n\t\tfor (int i = 0; i < array.length - 1; i++) { \n\t\t\tint index = i; \n\t\t\tfor (int j = i + 1; j < array.length; j++) { \n\t\t\t\tif (array[j] < array[index]) { \n\t\t\t\t\tindex = j; // index of lower number \n\t\t\t\t} \n\t\t\t} \n\t\t\tint smallerNumber = array[index]; \n\t\t\tarray[index] = array[i]; \n\t\t\tarray[i] = smallerNumber; \n\t\t}\n\t} \n}",
+    "model": "qlora",
+    "generated_output": "public class SortArray {\n    public static void main(String[] args) {\n        int arr[] = {5, 2, 8, 1, 9};\n        sort(arr);\n        System.out.println(Arrays.toString(arr));\n    }\n    \n    public static void sort(int[] arr) {\n        for (int i = 0; i < arr.length - 1; i++) {\n            for (int j = 0; j < arr.length - i - 1; j++) {\n                if (arr[j] > arr[j + 1]) {\n                    int temp = arr[j];\n                    arr[j] = arr[j + 1];\n                    arr[j + 1] = temp;\n                }\n            }\n        }\n    }\n}"
+  },
+  {
+    "id": 31,
+    "instruction": "Using CSS, write a class selector to change the color of text to blue.",
+    "expected_output": ".blue-text {\n  color: blue;\n}",
+    "model": "qlora",
+    "generated_output": ".blue-text {\n  color: #008000;\n}"
+  },
+  {
+    "id": 28,
+    "instruction": "Create a C# class that stores student information such as name, age, and classes.",
+    "expected_output": "public class Student \n{ \n    public string name; \n    public int age; \n    public string[] classes; \n\n    public Student(string name, int age, string[] classes) \n    { \n        this.name = name; \n        this.age = age; \n        this.classes = classes; \n    } \n}",
+    "model": "qlora",
+    "generated_output": "public class Student {\n    public string Name { get; set; }\n    public int Age { get; set; }\n    public List<string> Classes { get; set; }\n\n    public Student(string name, int age, List<string> classes) {\n        Name = name;\n        Age = age;\n        Classes = classes;\n    }\n}"
+  },
+  {
+    "id": 17,
+    "instruction": "Write a Python function to calculate the factorial of a number (a non-negative integer).",
+    "expected_output": "def factorial(num):\n    \"\"\"\n    Calculates factorial of a given number.\n    \"\"\"\n    # Base case\n    if num == 0:\n        return 1\n    # Recursion\n    else:\n        return num * factorial(num-1)",
+    "model": "qlora",
+    "generated_output": "def factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)"
+  },
+  {
+    "id": 13,
+    "instruction": "Create a for loop to print every other letter in a given string.",
+    "expected_output": "for i in range (0, len(string), 2):\n    print(string[i], end = '')",
+    "model": "qlora",
+    "generated_output": "for i in range(len(string)):\n    if (i % 2 == 0):\n        print(string[i])"
+  },
+  {
+    "id": 69,
+    "instruction": "How would you write a for loop to iterate over an array of integers in Bash?",
+    "expected_output": "for i in $(seq 0 $((${#array[@]} - 1))); do \n  echo \"${array[$i]}\"\ndone",
+    "model": "qlora",
+    "generated_output": "for i in $(echo -e \"1 2 3\"); do \n    echo $i\ndone"
+  },
+  {
+    "id": 11,
+    "instruction": "Explain the following PHP code.",
+    "expected_output": "The above PHP code first initializes two string variables, $string1 and $string2, with the strings \"Hello\" and \"World\" respectively. Then, it uses the string concatenation operator (.) to combine the two strings together, separated by a space, and prints the result using the echo function. The result of the above code will be \"Hello World\".",
+    "model": "qlora",
+    "generated_output": "The given PHP code concatenates two strings, 'Hello' and 'World', using the '+' operator to join them together. The output of this code will be: Hello World"
+  },
+  {
+    "id": 54,
+    "instruction": "What are the similarities between dictionaries and Lists in Python?",
+    "expected_output": "Both dictionaries and lists are container data structures in Python which allow for the storage and retrieval of data. They are both mutable, meaning the contents can be updated, changed and manipulated. They also both contain an ordered sequence of elements, allowing for indexing into each one. However, dictionaries use a key:value pair, whereas lists contain only values.",
+    "model": "qlora",
+    "generated_output": "Dictionaries and lists are both used to store data in Python. They can be used interchangeably, as they both allow you to access elements by their index or key. Both have similar syntax for creating them: \n\nA dictionary is created using curly braces with keys and values separated by commas:\n\nmy_dict = {'name': 'John', 'age': 25}\n\nA list is created using square brackets:\n\nmy_list = [1, 2, 3]"
+  },
+  {
+    "id": 4,
+    "instruction": "Enter the variables from the equation below into Python code.",
+    "expected_output": "x = 2\ny = 5\nz = -7",
+    "model": "qlora",
+    "generated_output": "# Define the variables \nx, y, z \n\n# Solve for x \nx = (9 + 7*z) / (1 + 5*y)\n\n# Print the result \nprint(x)"
+  },
+  {
+    "id": 78,
+    "instruction": "Delete the element from the given array at index 4.",
+    "expected_output": "arr = [1, 2, 3, 4, 5, 6]\n\n# delete the element at index 4 \ndel arr[4]\n\n# print the array\nprint(arr)",
+    "model": "qlora",
+    "generated_output": "arr.pop(4)"
+  },
+  {
+    "id": 71,
+    "instruction": "Find the length of a given string using JavaScript.",
+    "expected_output": "let str = \"I'm a GPT model\";\nlet length = str.length;\nconsole.log(length); // 16",
+    "model": "qlora",
+    "generated_output": "function getLength(str) {\n    return str.length;\n}"
+  },
+  {
+    "id": 27,
+    "instruction": "Create a SQL query for finding the number of orders made each day in a given month.",
+    "expected_output": "SELECT COUNT(order_id) AS orders, DAY(date) AS `day`\nFROM orders_table \nWHERE MONTH(date) = '05' \n        AND YEAR(date) = '2021'\nGROUP BY DAY(date);",
+    "model": "qlora",
+    "generated_output": "SELECT \n    strftime('%Y-%m', order_date) AS date, \n    COUNT(*) AS num_orders\nFROM orders\nWHERE strftime('%Y-%m', order_date) = '%s'\nGROUP BY strftime('%Y-%m', order_date), year;"
+  },
+  {
+    "id": 29,
+    "instruction": "Create a CSS code that demonstrates a nice hover effect for a button.",
+    "expected_output": ".button {\n  background: #3498db;\n  color: #fff;\n  font-size: 1.2em;\n  padding: 10px;\n  transition: 0.2s;\n}\n\n .button:hover {\n  background: #4578ba;\n  box-shadow: 0px 0px 5px #ccc;\n  transform: scale(1.1);\n}",
+    "model": "qlora",
+    "generated_output": "button:hover {\n    background-color: #007BFF;\n}"
+  },
+  {
+    "id": 64,
+    "instruction": "What data type does the following variable belong to: 500?",
+    "expected_output": "integer",
+    "model": "qlora",
+    "generated_output": "The data type that the variable 500 belongs to is an integer."
+  },
+  {
+    "id": 68,
+    "instruction": "How would you update the following code to iterate over a list of strings?",
+    "expected_output": "The following code can be updated to iterate over a list of strings by replacing `list_of_ints` with the list of strings and replacing `print(n)` with `print(str(n))` to properly format each element of the list.\n\nlist_of_strings = [\"one\", \"two\", \"three\", \"four\"]\n\nfor n in list_of_strings:\n    print(str(n))",
+    "model": "qlora",
+    "generated_output": "for n in list_of_ints:\n    print(n)"
+  },
+  {
+    "id": 77,
+    "instruction": "What data structure is adopted to reflect the hierarchical structure of XML documents?",
+    "expected_output": "A tree data structure is typically adopted to represent the hierarchical structure of XML documents. In this structure, each node represents an element of the document and can have any number of children or parents depending on the structure.",
+    "model": "qlora",
+    "generated_output": "A tree data structure is adopted to reflect the hierarchical structure of XML documents. Trees are used because they allow for efficient searching, insertion, deletion and modification of elements within an XML document."
+  },
+  {
+    "id": 12,
+    "instruction": "Write a sql query to find the number of entries that have a null value in the 'age' column",
+    "expected_output": "SELECT COUNT(*) FROM tableName\n    WHERE age IS NULL;",
+    "model": "qlora",
+    "generated_output": "SELECT COUNT(*) \nFROM users \nWHERE age IS NULL;"
+  },
+  {
+    "id": 45,
+    "instruction": "How can you make a dictionary key iterable in Python?",
+    "expected_output": "A dictionary in Python can be made iterable using a for loop. To iterate over the keys of a dictionary, we can use the ``dict.keys()`` method which returns an iterable object of the keys in the dictionary. This iterable can then be used to iterate over the keys of the dictionary.",
+    "model": "qlora",
+    "generated_output": "To make a dictionary key iterable, we need to use the built-in `iter()` function which returns an iterator object that yields each element of the given sequence one by one.\n\nFor example:\n\n```\nmy_dict = {'a': 1, 'b': 2}\nfor k in my_dict:\n    print(k)\n```"
+  }
+]
